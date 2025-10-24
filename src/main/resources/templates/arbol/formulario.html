@@ -1,47 +1,42 @@
-<!-- src/main/resources/templates/arbol/formulario.html -->
-<!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="fragments/layout :: layout">
-<div th:fragment="content">
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::section})}">
+    <section>
+        <div th:fragment="content">
+            <h2 th:text="${titulo}">Formulario Árbol</h2>
 
-    <h2 th:text="${titulo}">Formulario Árbol</h2>
+            <form th:action="@{/arboles/guardar}" th:object="${arbol}" method="post">
+                <input type="hidden" th:field="*{id}" />
 
-    <form th:action="@{/arboles/guardar}" th:object="${arbol}" method="post">
-        <input type="hidden" th:field="*{id}" />
-        <!-- Nombre común -->
-        <div class="mb-3">
-            <label for="nombreComun" class="form-label">Nombre común</label>
-            <input type="text" th:field="*{nombreComun}" class="form-control" id="nombreComun" required />
+                <div class="mb-3">
+                    <label for="nombreComun" class="form-label">Nombre común</label>
+                    <input type="text" th:field="*{nombreComun}" class="form-control" id="nombreComun" required />
+                </div>
+
+                <div class="mb-3">
+                    <label for="tipoFlor" class="form-label">Tipo de flor</label>
+                    <input type="text" th:field="*{tipoFlor}" class="form-control" id="tipoFlor" />
+                </div>
+
+                <div class="mb-3">
+                    <label for="durezaMadera" class="form-label">Dureza de la madera</label>
+                    <input type="number" step="0.1" min="0" max="10"
+                        th:field="*{durezaMadera}" class="form-control" id="durezaMadera" required />
+                </div>
+
+                <div class="mb-3">
+                    <label for="alturaPromedioMetros" class="form-label">Altura promedio (m)</label>
+                    <input type="number" step="0.1" min="0"
+                        th:field="*{alturaPromedioMetros}" class="form-control" id="alturaPromedioMetros" required />
+                </div>
+
+                <div class="mb-3">
+                    <label for="rutaImagen" class="form-label">URL de imagen</label>
+                    <input type="text" th:field="*{rutaImagen}" class="form-control" id="rutaImagen" />
+                </div>
+
+                <button type="submit" class="btn btn-success">Guardar</button>
+                <a th:href="@{/arboles}" class="btn btn-secondary ms-2">Cancelar</a>
+            </form>
         </div>
-
-        <!-- Tipo de flor -->
-        <div class="mb-3">
-            <label for="tipoFlor" class="form-label">Tipo de flor</label>
-            <input type="text" th:field="*{tipoFlor}" class="form-control" id="tipoFlor" />
-        </div>
-
-        <!-- Dureza de la madera -->
-        <div class="mb-3">
-            <label for="durezaMadera" class="form-label">Dureza de la madera</label>
-            <input type="number" step="0.1" min="0" max="10"
-                   th:field="*{durezaMadera}" class="form-control" id="durezaMadera" required />
-        </div>
-
-        <!-- Altura promedio -->
-        <div class="mb-3">
-            <label for="alturaPromedioMetros" class="form-label">Altura promedio (m)</label>
-            <input type="number" step="0.1" min="0"
-                   th:field="*{alturaPromedioMetros}" class="form-control" id="alturaPromedioMetros" required />
-        </div>
-
-        <!-- Ruta de la imagen -->
-        <div class="mb-3">
-            <label for="rutaImagen" class="form-label">URL de imagen</label>
-            <input type="text" th:field="*{rutaImagen}" class="form-control" id="rutaImagen" />
-        </div>
-
-        <!-- Botones -->
-        <button type="submit" class="btn btn-success">Guardar</button>
-        <a th:href="@{/arboles}" class="btn btn-secondary ms-2">Cancelar</a>
-    </form>
-</div>
+    </section>
 </html>

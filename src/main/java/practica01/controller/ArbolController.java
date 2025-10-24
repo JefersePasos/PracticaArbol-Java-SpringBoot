@@ -52,4 +52,10 @@ public class ArbolController {
         arbolService.eliminar(id);
         return "redirect:/arboles";
     }
+
+    @GetMapping("/test-layout")
+    public String testLayout(Model model) {
+        model.addAttribute("titulo", "Vista de prueba");
+        return "test";
+    }
 }
